@@ -34,6 +34,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
   const [successResponse, setSuccessResponse] = useState<string | null>(null);
   const [errorResponse, setErrorResponse] = useState<string | null>(null);
 
+  // Keep a direct-email fallback available if the API or email provider is temporarily unavailable.
+  const directEmailHref = `mailto:${PROFILE.contact.email}?subject=${encodeURIComponent(`Project inquiry: ${formData.serviceType}`)}&body=${encodeURIComponent([
+    `Name: ${formData.name}`,
+    `Email: ${formData.email}`,
+    `Company: ${formData.company || 'Not provided'}`,
+    `Project type: ${formData.serviceType}`,
+    `Budget: ${formData.budget}`,
+    `Timeline: ${formData.timeline}`,
+    '',
+    'Project description:',
+    formData.message,
+    '',
+    'Additional information:',
+    formData.additionalInfo || 'Not provided',
+  ].join('\\n'))}`;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -312,6 +328,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                 <TextArea
                   label="Project Description"
                   required
+                  minLength={10}
+                  maxLength={2000}
                   rows={4}
                   placeholder="Describe your software project requirements, system objectives, timeline, or job description details..."
                   value={formData.message}
@@ -332,6 +350,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
                     <AlertCircle className="w-5 h-5 shrink-0" />
                     <span>{errorResponse}</span>
                   </div>
+                )}
+
+                {errorResponse && (
+                  <a
+                    href={directEmailHref}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-4"
+                  >
+                    <Mail className="w-4 h-4" /> Send this request by email instead
+                  </a>
                 )}
 
                 {/* Success Banner */}
