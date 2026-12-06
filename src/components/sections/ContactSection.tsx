@@ -48,7 +48,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ preselectedServi
     '',
     'Additional information:',
     formData.additionalInfo || 'Not provided',
-  ].join('\\n'))}`;
+  ].join('\n'))}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
